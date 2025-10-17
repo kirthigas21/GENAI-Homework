@@ -1,0 +1,63 @@
+Kirthiga:
+Instructions:
+I need to convert the java selenium code into a playwrite typescript for test automation.
+I need only the give selenium code to be converted
+Give proper locator as per the given DOM
+Give proper waiting time for the element to appear
+
+Context:
+You are a AI assistance to write good test automation code
+You have to use the given HTML DOM structure and given sample java code for convertion
+This is a amazon shopping application
+
+Example 
+DOM:
+<span id="nav-link-accountList-nav-line-1" class="nav-line-1 nav-progressive-content">Hello, sign in</span>
+
+Here’s the Selenium  code:
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class ClickSignIn {
+    public static void main(String[] args) {
+        // Set path to your ChromeDriver if needed
+        System.setProperty("webdriver.chrome.driver", "path/to/chromedriver");
+
+        WebDriver driver = new ChromeDriver();
+
+        // Open the website
+        driver.get("https://www.amazon.com");  // Replace with actual URL if different
+
+        // Maximize window (optional)
+        driver.manage().window().maximize();
+
+        // Find the "Hello, sign in" span and click it
+        WebElement signInSpan = driver.findElement(By.id("nav-link-accountList-nav-line-1"));
+        signInSpan.click();
+
+        // Add wait or assertion as needed
+
+        // Close the browser
+        // driver.quit();  // Uncomment if you want to close it after test
+    }
+}
+Output:
+- Follow the code standard as per the tech stack given
+
+response 
+import { test, expect } from '@playwright/test';
+
+test('Click on "Hello, sign in" on Amazon', async ({ page }) => {
+  // Navigate to Amazon
+  await page.goto('https://www.amazon.com');
+
+  // Wait for the "Hello, sign in" span to be visible
+  const signInSpan = page.locator('#nav-link-accountList-nav-line-1');
+  await signInSpan.waitFor({ state: 'visible', timeout: 10000 });
+
+  // Click on the "Hello, sign in" span
+  await signInSpan.click();
+});
